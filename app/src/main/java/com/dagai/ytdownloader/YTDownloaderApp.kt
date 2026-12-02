@@ -20,7 +20,7 @@ class YTDownloaderApp : Application() {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         createNotificationChannels()
         appScope.launch {
-            runCatching { EngineInitializer.ensureInitialized(this@YTDownloaderApp) }
+            runCatching { EngineInitializer.ensureUpToDateIfOutdated(this@YTDownloaderApp) }
         }
     }
 

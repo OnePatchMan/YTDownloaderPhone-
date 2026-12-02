@@ -141,10 +141,12 @@ class DownloadForegroundService : Service() {
             updateProgressNotification("Обновление движка yt-dlp...", 0, true, null)
             val result = runCatching { EngineInitializer.updateYtDlp(applicationContext) }
             result.onSuccess { status ->
+                val ver = EngineInitializer.currentVersion(applicationContext)
+                val suffix = ver?.let { " ($it)" }.orEmpty()
                 val msg = when (status) {
-                    YoutubeDL.UpdateStatus.DONE -> "yt-dlp обновлён до последней версии"
-                    YoutubeDL.UpdateStatus.ALREADY_UP_TO_DATE -> "yt-dlp уже актуальной версии"
-                    null -> "Обновление завершено"
+                    YoutubeDL.UpdateStatus.DONE -> "yt-dlp обновлён до версии$suffix"
+                    YoutubeDL.UpdateStatus.ALREADY_UP_TO_DATE -> "yt-dlp уже актуальной версии$suffix"
+                    null -> "Обновление завершено$suffix"
                 }
                 DownloadStateStore.setEngineStatus(msg)
             }.onFailure { err ->
@@ -206,6 +208,14 @@ class DownloadForegroundService : Service() {
             updateProgressNotification("Подготовка: ${item.format.label}", 0, true, item.id)
 
             EngineInitializer.ensureInitialized(applicationContext)
+            runCatching {
+                EngineInitializer.ensureUpToDateIfOutdated(applicationContext) { statusMsg ->
+                    DownloadStateStore.updateItem(item.id) {
+                        it.copy(statusDetail = statusMsg)
+                    }
+                    updateProgressNotification(statusMsg, 0, true, item.id)
+                }
+            }
 
             if (cancelledIds.contains(item.id)) {
                 markCancelled(item.id)

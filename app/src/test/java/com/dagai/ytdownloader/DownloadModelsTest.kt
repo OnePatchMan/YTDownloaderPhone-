@@ -5,10 +5,13 @@ import com.dagai.ytdownloader.model.MediaFormat
 import com.dagai.ytdownloader.model.VideoQuality
 import com.dagai.ytdownloader.model.YouTubeUrlParser
 import com.dagai.ytdownloader.model.YtDlpOptionsBuilder
+import com.dagai.ytdownloader.model.YtDlpVersionUtils
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.LocalDate
 
 class DownloadModelsTest {
 
@@ -58,5 +61,15 @@ class DownloadModelsTest {
         assertTrue(opts.contains("--merge-output-format" to "mp4"))
         val formatSelector = opts.first { it.first == "-f" }.second.orEmpty()
         assertTrue(formatSelector.contains("height<=1080"))
+    }
+
+    @Test
+    fun detectsOutdatedYtDlpVersions() {
+        val today = LocalDate.of(2026, 12, 2)
+        assertTrue(YtDlpVersionUtils.isVersionOutdated("2025.11.12", today))
+        assertTrue(YtDlpVersionUtils.isVersionOutdated(null, today))
+        assertTrue(YtDlpVersionUtils.isVersionOutdated("invalid", today))
+        assertFalse(YtDlpVersionUtils.isVersionOutdated("2026.11.23", today))
+        assertFalse(YtDlpVersionUtils.isVersionOutdated("2026.11.23.1", today))
     }
 }

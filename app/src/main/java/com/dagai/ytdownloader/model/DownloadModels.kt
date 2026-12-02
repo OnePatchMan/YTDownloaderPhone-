@@ -2,6 +2,8 @@ package com.dagai.ytdownloader.model
 
 import android.net.Uri
 import java.net.URI
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 
 enum class MediaFormat(val label: String, val extension: String) {
     MP3("MP3", "mp3"),
@@ -116,5 +118,28 @@ object YtDlpOptionsBuilder {
         }
 
         return options
+    }
+}
+
+object YtDlpVersionUtils {
+    private val DATE_PREFIX_REGEX = Regex("""^(\d{4})\.(\d{2})\.(\d{2})""")
+
+    /**
+     * Returns true when [version] (e.g. `2025.11.12`) is missing, unparseable,
+     * or older than [maxAgeDays] relative to [today].
+     */
+    fun isVersionOutdated(
+        version: String?,
+        today: LocalDate = LocalDate.now(),
+        maxAgeDays: Long = 30
+    ): Boolean {
+        if (version.isNullOrBlank()) return true
+        val match = DATE_PREFIX_REGEX.find(version.trim()) ?: return true
+        val year = match.groupValues[1].toIntOrNull() ?: return true
+        val month = match.groupValues[2].toIntOrNull() ?: return true
+        val day = match.groupValues[3].toIntOrNull() ?: return true
+
+        val releaseDate = runCatching { LocalDate.of(year, month, day) }.getOrNull() ?: return true
+        return ChronoUnit.DAYS.between(releaseDate, today) > maxAgeDays
     }
 }
