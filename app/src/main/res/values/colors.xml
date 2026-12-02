@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_primary">#0B0E14</color>
+    <color name="bg_surface">#151B26</color>
+    <color name="bg_surface_alt">#1B2331</color>
+    <color name="bg_input">#0F141D</color>
+    <color name="stroke_subtle">#242E40</color>
+
+    <color name="accent_primary">#FF3D5A</color>
+    <color name="accent_primary_dim">#33FF3D5A</color>
+    <color name="accent_success">#36D399</color>
+    <color name="accent_warning">#FBBF24</color>
+    <color name="accent_error">#F87171</color>
+    <color name="accent_mp3">#38BDF8</color>
+    <color name="accent_mp4">#FF3D5A</color>
+
+    <color name="text_primary">#F3F6FA</color>
+    <color name="text_secondary">#8E99AD</color>
+    <color name="text_on_accent">#FFFFFF</color>
+
+    <color name="ic_launcher_bg">#111622</color>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">YTDownloader</string>
+    <string name="subtitle_header">YouTube → MP3 / MP4</string>
+    <string name="hint_url">Вставьте ссылку на YouTube видео</string>
+    <string name="btn_paste">Вставить</string>
+    <string name="btn_download">Скачать</string>
+    <string name="btn_update_engine">Обновить yt-dlp</string>
+    <string name="btn_clear">Очистить</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="btn_open">Открыть</string>
+    <string name="format_mp4">MP4 • Видео</string>
+    <string name="format_mp3">MP3 • Аудио</string>
+    <string name="label_quality">Качество</string>
+    <string name="label_downloads">Загрузки</string>
+    <string name="empty_downloads">Пока нет загрузок.\nВставьте ссылку сверху или отправьте видео через «Поделиться» из YouTube.</string>
+    <string name="background_hint">Скачивание продолжается в фоне даже при сворачивании приложения • Download/YTDownloader</string>
+    <string name="channel_progress_name">Загрузка видео и аудио</string>
+    <string name="channel_progress_desc">Отображает прогресс скачивания в фоне</string>
+    <string name="channel_result_name">Завершённые загрузки</string>
+    <string name="channel_result_desc">Уведомления об окончании или ошибке загрузки</string>
+</resources>
